@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090914">
+<title>NOVA-STORE</title>
+<style>
+:root{--bg:#090914;--panel:#141426;--line:#292943;--text:#f5f4ff;--muted:#aaa8c5;--cyan:#55e8ed;--purple:#9b78ff;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#21154a 0,transparent 34%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(1100px,calc(100% - 28px));margin:auto}.top{padding:20px 0;border-bottom:1px solid var(--line)}.brand{font-weight:950;letter-spacing:2px;font-size:22px}.brand span{color:var(--cyan)}.hero{padding:55px 0 35px}.tag{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(34px,7vw,62px);line-height:1.03;margin:12px 0}.hero p{color:var(--muted);max-width:600px;line-height:1.7}.notice{border:1px solid #4b3d78;background:#17132b;padding:12px 14px;border-radius:12px;color:#d9d2ff;font-size:13px;margin:20px 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.tools input,.tools select{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font:inherit}.tools input{flex:1;min-width:190px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 50px}.card{background:linear-gradient(145deg,#19192e,#10101d);border:1px solid var(--line);border-radius:17px;overflow:hidden}.art{height:125px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#30205c,#0b4551)}.body{padding:15px}.kind{font-size:10px;color:var(--cyan);font-weight:900;letter-spacing:1px}.body h3{margin:8px 0;font-size:17px}.body p{color:var(--muted);font-size:13px;line-height:1.55;min-height:40px}.price{color:var(--gold);font-weight:900}.foot{border-top:1px solid var(--line);padding:12px 15px;color:var(--muted);font-size:12px}.empty{color:var(--muted);padding:25px;text-align:center;grid-column:1/-1}.bottom{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap brand">NOVA<span>-</span>STORE</div></header>
+<main class="wrap">
+<section class="hero"><div class="tag">DIGITAL CREATIVE STORE</div><h1>Kho sản phẩm<br><span style="color:var(--cyan)">số của bạn.</span></h1><p>Khám phá các sản phẩm sáng tạo và tài nguyên số do NOVA giới thiệu. Dùng ô tìm kiếm để lọc nhanh theo tên hoặc danh mục.</p>
+<div class="notice">Bản website mẫu để thử giao diện và chức năng tìm kiếm. Chưa có đăng nhập, giỏ hàng hay thanh toán thật.</div></section>
+<section><h2>Khám phá sản phẩm</h2><div class="tools"><input id="q" type="search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm"><select id="cat" aria-label="Lọc danh mục"><option value="all">Tất cả danh mục</option><option value="design">Thiết kế</option><option value="digital">Tài nguyên số</option><option value="service">Dịch vụ sáng tạo</option></select></div><div class="grid" id="grid"></div></section>
+</main>
+<footer class="bottom"><div class="wrap">© <span id="year"></span> NOVA-STORE · Chỉ đăng bán nội dung, tài nguyên hoặc dịch vụ mà bạn có quyền cung cấp. Không nhập hay chia sẻ mật khẩu, OTP hoặc thông tin đăng nhập tài khoản.</div></footer>
+<script>
+const items=[
+ {name:"Gói template mạng xã hội",cat:"design",label:"THIẾT KẾ",icon:"🎨",desc:"Mẫu bố cục bài đăng có thể tùy chỉnh cho dự án cá nhân."},
+ {name:"Bộ icon giao diện",cat:"design",label:"THIẾT KẾ",icon:"✨",desc:"Bộ biểu tượng minh họa dùng trong thiết kế giao diện."},
+ {name:"Hình nền kỹ thuật số",cat:"digital",label:"TÀI NGUYÊN SỐ",icon:"🌌",desc:"Bộ hình nền do người bán tự tạo hoặc có quyền phân phối."},
+ {name:"Tài liệu học tập tự biên soạn",cat:"digital",label:"TÀI NGUYÊN SỐ",icon:"📚",desc:"Tài liệu tổng hợp và ghi chú học tập nguyên bản."},
+ {name:"Thiết kế banner theo yêu cầu",cat:"service",label:"DỊCH VỤ SÁNG TẠO",icon:"🖌️",desc:"Dịch vụ thiết kế banner theo nội dung khách hàng cung cấp."},
+ {name:"Chỉnh sửa ảnh cơ bản",cat:"service",label:"DỊCH VỤ SÁNG TẠO",icon:"🪄",desc:"Hỗ trợ chỉnh sửa hình ảnh cho mục đích phù hợp."}
+];
+const grid=document.getElementById("grid"),q=document.getElementById("q"),cat=document.getElementById("cat");
+function render(){const term=q.value.trim().toLocaleLowerCase("vi"),group=cat.value;const found=items.filter(x=>(group==="all"||x.cat===group)&&(x.name.toLocaleLowerCase("vi").includes(term)||x.desc.toLocaleLowerCase("vi").includes(term)||x.label.toLocaleLowerCase("vi").includes(term)));grid.innerHTML=found.length?found.map(x=>`<article class="card"><div class="art" aria-hidden="true">${x.icon}</div><div class="body"><div class="kind">${x.label}</div><h3>${x.name}</h3><p>${x.desc}</p><div class="price">Liên hệ để biết thêm</div></div><div class="foot">Sản phẩm minh họa · Chưa mở đặt hàng</div></article>`).join(""):'<div class="empty">Không tìm thấy sản phẩm phù hợp.</div>'}
+q.addEventListener("input",render);cat.addEventListener("change",render);document.getElementById("year").textContent=new Date().getFullYear();render();
+</script>
+</body>
+</html>
